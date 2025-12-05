@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Molecular Interactions — Polar & Non-Polar</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #0a0a0f;
+            color: #e8e8ec;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 320px;
+            background: linear-gradient(180deg, #12121a 0%, #0d0d14 100%);
+            border-right: 1px solid rgba(255,255,255,0.06);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #6b6b80;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1.3;
+            color: #fff;
+        }
+
+        h1 span {
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .description {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #8888a0;
+        }
+
+        /* Controls */
+        .control-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .control-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #6b6b80;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-polar {
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.15), rgba(96, 165, 250, 0.05));
+            color: #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+        }
+
+        .btn-polar:hover {
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.25), rgba(96, 165, 250, 0.1));
+            border-color: rgba(96, 165, 250, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .btn-nonpolar {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(251, 191, 36, 0.05));
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        .btn-nonpolar:hover {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(251, 191, 36, 0.1));
+            border-color: rgba(251, 191, 36, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.05);
+            color: #8888a0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            color: #e8e8ec;
+        }
+
+        /* Slider */
+        .slider-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .slider-value {
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+            color: #a78bfa;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255,255,255,0.1);
+            -webkit-appearance: none;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(167, 139, 250, 0.4);
+        }
+
+        /* Legend */
+        .legend {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 20px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        .legend-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .legend-icon.polar {
+            background: linear-gradient(135deg, #ef4444 0%, #ef4444 50%, #3b82f6 50%, #3b82f6 100%);
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .legend-icon.nonpolar {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        }
+
+        .legend-text {
+            flex: 1;
+        }
+
+        .legend-title {
+            font-weight: 500;
+            color: #e8e8ec;
+            margin-bottom: 2px;
+        }
+
+        .legend-desc {
+            font-size: 11px;
+            color: #6b6b80;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .stat-card {
+            padding: 16px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stat-value {
+            font-family: 'DM Mono', monospace;
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .stat-value.polar { color: #60a5fa; }
+        .stat-value.nonpolar { color: #fbbf24; }
+
+        .stat-label {
+            font-size: 11px;
+            color: #6b6b80;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Canvas area */
+        .canvas-container {
+            flex: 1;
+            position: relative;
+            background: radial-gradient(ellipse at center, #14141f 0%, #0a0a0f 100%);
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: fixed;
+            background: rgba(18, 18, 26, 0.95);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+            z-index: 100;
+            max-width: 220px;
+            backdrop-filter: blur(10px);
+        }
+
+        .tooltip.visible {
+            opacity: 1;
+        }
+
+        .tooltip-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .tooltip-title.polar { color: #60a5fa; }
+        .tooltip-title.nonpolar { color: #fbbf24; }
+
+        .tooltip-desc {
+            color: #8888a0;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* Instructions overlay */
+        .instructions {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(18, 18, 26, 0.8);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 12px 24px;
+            border-radius: 100px;
+            font-size: 13px;
+            color: #8888a0;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .instruction {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        kbd {
+            background: rgba(255,255,255,0.1);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            color: #e8e8ec;
+        }
+
+        /* Mode indicator */
+        .mode-indicator {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .mode-indicator.polar {
+            background: rgba(96, 165, 250, 0.15);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            color: #60a5fa;
+        }
+
+        .mode-indicator.nonpolar {
+            background: rgba(251, 191, 36, 0.15);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            color: #fbbf24;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 280px;
+                padding: 20px;
+            }
+            
+            .instructions {
+                flex-direction: column;
+                gap: 8px;
+                border-radius: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">Chemistry Simulation</div>
+            
+            <div>
+                <h1>Polar & <span>Non-Polar</span> Molecules</h1>
+            </div>
+            
+            <p class="description">
+                Watch how molecules with different charge distributions interact. 
+                Polar molecules have uneven electron distribution creating partial charges. 
+                Non-polar molecules share electrons equally.
+            </p>
+
+            <div class="control-section">
+                <div class="control-label">Add Molecules</div>
+                <div class="button-group">
+                    <button class="btn btn-polar" id="add-polar">
+                        <span>+</span> Polar
+                    </button>
+                    <button class="btn btn-nonpolar" id="add-nonpolar">
+                        <span>+</span> Non-Polar
+                    </button>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <div class="button-group">
+                    <button class="btn btn-secondary" id="add-many">Add 20 Mixed</button>
+                    <button class="btn btn-secondary" id="clear">Clear All</button>
+                </div>
+            </div>
+
+            <div class="control-section slider-container">
+                <div class="slider-header">
+                    <span class="control-label">Temperature</span>
+                    <span class="slider-value" id="temp-value">300K</span>
+                </div>
+                <input type="range" id="temperature" min="50" max="600" value="300">
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-icon polar">δ</div>
+                    <div class="legend-text">
+                        <div class="legend-title">Polar (e.g., Water)</div>
+                        <div class="legend-desc">Has δ+ and δ− partial charges</div>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon nonpolar"></div>
+                    <div class="legend-text">
+                        <div class="legend-title">Non-Polar (e.g., Oil)</div>
+                        <div class="legend-desc">Uniform charge distribution</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value polar" id="polar-count">0</div>
+                    <div class="stat-label">Polar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value nonpolar" id="nonpolar-count">0</div>
+                    <div class="stat-label">Non-Polar</div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="canvas-container">
+            <canvas id="canvas"></canvas>
+            <div class="mode-indicator polar" id="mode-indicator">Click to add: Polar</div>
+            <div class="instructions">
+                <div class="instruction"><kbd>1</kbd> Polar mode</div>
+                <div class="instruction"><kbd>2</kbd> Non-polar mode</div>
+                <div class="instruction"><kbd>Click</kbd> Add molecule</div>
+                <div class="instruction"><kbd>Drag</kbd> Move molecules</div>
+            </div>
+        </main>
+    </div>
+
+    <div class="tooltip" id="tooltip">
+        <div class="tooltip-title">Molecule</div>
+        <div class="tooltip-desc">Description</div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const tooltip = document.getElementById('tooltip');
+        const modeIndicator = document.getElementById('mode-indicator');
+
+        let width, height;
+        let molecules = [];
+        let currentMode = 'polar'; // 'polar' or 'nonpolar'
+        let temperature = 300;
+        let draggedMolecule = null;
+        let mousePos = { x: 0, y: 0 };
+
+        // Resize canvas
+        function resize() {
+            const container = canvas.parentElement;
+            width = container.clientWidth;
+            height = container.clientHeight;
+            canvas.width = width * window.devicePixelRatio;
+            canvas.height = height * window.devicePixelRatio;
+            canvas.style.width = width + 'px';
+            canvas.style.height = height + 'px';
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+
+        // Molecule class
+        class Molecule {
+            constructor(x, y, type) {
+                this.x = x;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 2;
+                this.vy = (Math.random() - 0.5) * 2;
+                this.type = type; // 'polar' or 'nonpolar'
+                this.radius = type === 'polar' ? 18 : 15;
+                this.angle = Math.random() * Math.PI * 2;
+                this.angularVel = (Math.random() - 0.5) * 0.05;
+            }
+
+            update(molecules) {
+                const tempFactor = temperature / 300;
+                
+                // Apply forces from other molecules
+                molecules.forEach(other => {
+                    if (other === this) return;
+                    
+                    const dx = other.x - this.x;
+                    const dy = other.y - this.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    const minDist = this.radius + other.radius;
+                    
+                    if (dist < 1) return;
+                    
+                    const nx = dx / dist;
+                    const ny = dy / dist;
+                    
+                    // Different interaction based on molecule types
+                    let force = 0;
+                    
+                    if (this.type === 'polar' && other.type === 'polar') {
+                        // Polar-polar: strong attraction (hydrogen bonding / dipole)
+                        if (dist < minDist * 4) {
+                            force = 0.15 * (1 - dist / (minDist * 4));
+                        }
+                        // Align dipoles
+                        const angleDiff = Math.sin(this.angle - other.angle);
+                        this.angularVel -= angleDiff * 0.002;
+                    } else if (this.type === 'nonpolar' && other.type === 'nonpolar') {
+                        // Nonpolar-nonpolar: weak attraction (London dispersion)
+                        if (dist < minDist * 3) {
+                            force = 0.05 * (1 - dist / (minDist * 3));
+                        }
+                    } else {
+                        // Polar-nonpolar: mild repulsion (hydrophobic effect)
+                        if (dist < minDist * 3) {
+                            force = -0.08 * (1 - dist / (minDist * 3));
+                        }
+                    }
+                    
+                    // Collision repulsion
+                    if (dist < minDist) {
+                        force -= 0.8 * (1 - dist / minDist);
+                    }
+                    
+                    this.vx += nx * force;
+                    this.vy += ny * force;
+                });
+                
+                // Brownian motion (temperature dependent)
+                this.vx += (Math.random() - 0.5) * 0.3 * tempFactor;
+                this.vy += (Math.random() - 0.5) * 0.3 * tempFactor;
+                
+                // Damping
+                this.vx *= 0.98;
+                this.vy *= 0.98;
+                
+                // Speed limit based on temperature
+                const maxSpeed = 3 * tempFactor;
+                const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+                if (speed > maxSpeed) {
+                    this.vx = (this.vx / speed) * maxSpeed;
+                    this.vy = (this.vy / speed) * maxSpeed;
+                }
+                
+                // Update position
+                this.x += this.vx;
+                this.y += this.vy;
+                
+                // Update rotation
+                this.angularVel *= 0.98;
+                this.angle += this.angularVel + (Math.random() - 0.5) * 0.02 * tempFactor;
+                
+                // Bounce off walls
+                const margin = this.radius + 5;
+                if (this.x < margin) { this.x = margin; this.vx *= -0.8; }
+                if (this.x > width - margin) { this.x = width - margin; this.vx *= -0.8; }
+                if (this.y < margin) { this.y = margin; this.vy *= -0.8; }
+                if (this.y > height - margin) { this.y = height - margin; this.vy *= -0.8; }
+            }
+
+            draw(ctx) {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                
+                if (this.type === 'polar') {
+                    ctx.rotate(this.angle);
+                    
+                    // Glow
+                    const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.radius * 2);
+                    gradient.addColorStop(0, 'rgba(96, 165, 250, 0.2)');
+                    gradient.addColorStop(1, 'rgba(96, 165, 250, 0)');
+                    ctx.fillStyle = gradient;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.radius * 2, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // Main body - two-toned for dipole
+                    // Negative side (blue)
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.radius, Math.PI * 0.5, Math.PI * 1.5);
+                    ctx.fillStyle = '#3b82f6';
+                    ctx.fill();
+                    
+                    // Positive side (red)
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.radius, Math.PI * 1.5, Math.PI * 0.5);
+                    ctx.fillStyle = '#ef4444';
+                    ctx.fill();
+                    
+                    // Border
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
+                    ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                    
+                    // Charge labels
+                    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+                    ctx.font = 'bold 10px DM Sans';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('δ−', -this.radius * 0.5, 0);
+                    ctx.fillText('δ+', this.radius * 0.5, 0);
+                    
+                } else {
+                    // Glow
+                    const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.radius * 2);
+                    gradient.addColorStop(0, 'rgba(251, 191, 36, 0.15)');
+                    gradient.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                    ctx.fillStyle = gradient;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.radius * 2, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // Main body - uniform color
+                    const bodyGradient = ctx.createRadialGradient(
+                        -this.radius * 0.3, -this.radius * 0.3, 0,
+                        0, 0, this.radius
+                    );
+                    bodyGradient.addColorStop(0, '#fcd34d');
+                    bodyGradient.addColorStop(1, '#f59e0b');
+                    
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = bodyGradient;
+                    ctx.fill();
+                    
+                    // Border
+                    ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                }
+                
+                ctx.restore();
+            }
+
+            contains(x, y) {
+                const dx = x - this.x;
+                const dy = y - this.y;
+                return Math.sqrt(dx * dx + dy * dy) < this.radius;
+            }
+        }
+
+        // Add molecule
+        function addMolecule(x, y, type) {
+            molecules.push(new Molecule(x, y, type));
+            updateStats();
+        }
+
+        // Update stats
+        function updateStats() {
+            const polarCount = molecules.filter(m => m.type === 'polar').length;
+            const nonpolarCount = molecules.filter(m => m.type === 'nonpolar').length;
+            document.getElementById('polar-count').textContent = polarCount;
+            document.getElementById('nonpolar-count').textContent = nonpolarCount;
+        }
+
+        // Animation loop
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            // Draw connection lines for nearby polar molecules
+            ctx.strokeStyle = 'rgba(96, 165, 250, 0.15)';
+            ctx.lineWidth = 1;
+            molecules.forEach((m1, i) => {
+                if (m1.type !== 'polar') return;
+                molecules.slice(i + 1).forEach(m2 => {
+                    if (m2.type !== 'polar') return;
+                    const dx = m2.x - m1.x;
+                    const dy = m2.y - m1.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 80) {
+                        ctx.globalAlpha = (1 - dist / 80) * 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(m1.x, m1.y);
+                        ctx.lineTo(m2.x, m2.y);
+                        ctx.stroke();
+                    }
+                });
+            });
+            ctx.globalAlpha = 1;
+            
+            // Update and draw molecules
+            molecules.forEach(m => {
+                if (m !== draggedMolecule) {
+                    m.update(molecules);
+                }
+                m.draw(ctx);
+            });
+            
+            requestAnimationFrame(animate);
+        }
+
+        // Event handlers
+        canvas.addEventListener('click', (e) => {
+            if (draggedMolecule) return;
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            addMolecule(x, y, currentMode);
+        });
+
+        canvas.addEventListener('mousedown', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            for (let i = molecules.length - 1; i >= 0; i--) {
+                if (molecules[i].contains(x, y)) {
+                    draggedMolecule = molecules[i];
+                    break;
+                }
+            }
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            mousePos.x = e.clientX - rect.left;
+            mousePos.y = e.clientY - rect.top;
+            
+            if (draggedMolecule) {
+                draggedMolecule.x = mousePos.x;
+                draggedMolecule.y = mousePos.y;
+                draggedMolecule.vx = 0;
+                draggedMolecule.vy = 0;
+            }
+            
+            // Tooltip
+            let hoveredMolecule = null;
+            for (let i = molecules.length - 1; i >= 0; i--) {
+                if (molecules[i].contains(mousePos.x, mousePos.y)) {
+                    hoveredMolecule = molecules[i];
+                    break;
+                }
+            }
+            
+            if (hoveredMolecule) {
+                tooltip.style.left = (e.clientX + 15) + 'px';
+                tooltip.style.top = (e.clientY + 15) + 'px';
+                tooltip.classList.add('visible');
+                
+                const titleEl = tooltip.querySelector('.tooltip-title');
+                const descEl = tooltip.querySelector('.tooltip-desc');
+                
+                if (hoveredMolecule.type === 'polar') {
+                    titleEl.textContent = 'Polar Molecule';
+                    titleEl.className = 'tooltip-title polar';
+                    descEl.textContent = 'Like water (H₂O). Has partial charges (δ+ and δ−) that attract other polar molecules through dipole interactions.';
+                } else {
+                    titleEl.textContent = 'Non-Polar Molecule';
+                    titleEl.className = 'tooltip-title nonpolar';
+                    descEl.textContent = 'Like oil or methane. Electrons are shared equally, so it only interacts weakly with similar molecules.';
+                }
+            } else {
+                tooltip.classList.remove('visible');
+            }
+        });
+
+        canvas.addEventListener('mouseup', () => {
+            draggedMolecule = null;
+        });
+
+        canvas.addEventListener('mouseleave', () => {
+            draggedMolecule = null;
+            tooltip.classList.remove('visible');
+        });
+
+        // Button handlers
+        document.getElementById('add-polar').addEventListener('click', () => {
+            currentMode = 'polar';
+            modeIndicator.textContent = 'Click to add: Polar';
+            modeIndicator.className = 'mode-indicator polar';
+        });
+
+        document.getElementById('add-nonpolar').addEventListener('click', () => {
+            currentMode = 'nonpolar';
+            modeIndicator.textContent = 'Click to add: Non-Polar';
+            modeIndicator.className = 'mode-indicator nonpolar';
+        });
+
+        document.getElementById('add-many').addEventListener('click', () => {
+            for (let i = 0; i < 10; i++) {
+                addMolecule(
+                    100 + Math.random() * (width - 200),
+                    100 + Math.random() * (height - 200),
+                    'polar'
+                );
+            }
+            for (let i = 0; i < 10; i++) {
+                addMolecule(
+                    100 + Math.random() * (width - 200),
+                    100 + Math.random() * (height - 200),
+                    'nonpolar'
+                );
+            }
+        });
+
+        document.getElementById('clear').addEventListener('click', () => {
+            molecules = [];
+            updateStats();
+        });
+
+        document.getElementById('temperature').addEventListener('input', (e) => {
+            temperature = parseInt(e.target.value);
+            document.getElementById('temp-value').textContent = temperature + 'K';
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '1') {
+                currentMode = 'polar';
+                modeIndicator.textContent = 'Click to add: Polar';
+                modeIndicator.className = 'mode-indicator polar';
+            } else if (e.key === '2') {
+                currentMode = 'nonpolar';
+                modeIndicator.textContent = 'Click to add: Non-Polar';
+                modeIndicator.className = 'mode-indicator nonpolar';
+            }
+        });
+
+        // Start
+        animate();
+
+        // Add some initial molecules
+        setTimeout(() => {
+            for (let i = 0; i < 6; i++) {
+                addMolecule(
+                    width * 0.3 + Math.random() * 100,
+                    height * 0.5 + (Math.random() - 0.5) * 150,
+                    'polar'
+                );
+            }
+            for (let i = 0; i < 6; i++) {
+                addMolecule(
+                    width * 0.7 + (Math.random() - 0.5) * 100,
+                    height * 0.5 + (Math.random() - 0.5) * 150,
+                    'nonpolar'
+                );
+            }
+        }, 100);
+    </script>
+</body>
+</html>
